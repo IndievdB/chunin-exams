@@ -11,7 +11,7 @@
 
   function sting() { if (window.playSting) window.playSting(); }
   function unsting() { if (window.stopSting) window.stopSting(); }
-  function sfx(id, vol) { var a = document.getElementById(id).cloneNode(); var m = document.getElementById("audio"); a.volume = vol * (m.muted ? 0 : m.volume); a.play().catch(function () {}); }
+  function sfx(id, vol) { if (window.playSfx) return window.playSfx(id, vol); var a = document.getElementById(id).cloneNode(); var m = document.getElementById("audio"); a.volume = vol * (m.muted ? 0 : m.volume); a.play().catch(function () {}); }
   function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
   function loadPy(status) {

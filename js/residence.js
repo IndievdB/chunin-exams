@@ -53,7 +53,7 @@
   function closePanel() { wrap.hidden = true; }
   res.querySelectorAll(".hotspot").forEach(function (b) {
     b.addEventListener("click", function () {
-      var a = document.getElementById("sfx-select").cloneNode(); a.volume = 0.8 * (document.getElementById("audio").muted ? 0 : document.getElementById("audio").volume); a.play().catch(function () {});
+      if (window.playSfx) window.playSfx("sfx-select", 0.8);
       openPanel(b.dataset.panel);
     });
   });

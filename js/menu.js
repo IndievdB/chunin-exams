@@ -10,12 +10,19 @@
   var swapTimer = null;
   var masterVolume = function () { return 1; }; // replaced once the player is set up
 
-  // woodblock sound effects: clone so rapid hovers can overlap
-  function sfx(id, vol) {
-    var a = document.getElementById(id).cloneNode();
-    a.volume = vol * masterVolume();
+  // woodblock sound effects: clone so rapid hovers can overlap. Muted independently of the music
+  // (the button next to the volume slider); every area plays its effects through window.playSfx.
+  var sfxMuted = false;
+  try { sfxMuted = localStorage.getItem("sfx-muted") === "1"; } catch (e) {}
+  window.playSfx = function (id, vol) {
+    if (sfxMuted) return;
+    var el = document.getElementById(id); if (!el) return;
+    var a = el.cloneNode();
+    a.volume = Math.max(0, Math.min(1, vol * masterVolume()));
     a.play().catch(function () {});
-  }
+  };
+  window.sfxMuted = function () { return sfxMuted; };
+  function sfx(id, vol) { window.playSfx(id, vol); }
 
   function build(text) {
     title.innerHTML = "";
@@ -167,6 +174,18 @@
   var timeEl = document.getElementById("time");
   var track = 0;
   var muteBtn = document.getElementById("mute");
+  var sfxBtn = document.getElementById("sfx-mute");
+  function paintSfxBtn() {
+    sfxBtn.setAttribute("aria-pressed", String(sfxMuted));
+    sfxBtn.setAttribute("aria-label", sfxMuted ? "Unmute sound effects" : "Mute sound effects");
+    sfxBtn.title = sfxMuted ? "Unmute sound effects" : "Mute sound effects";
+  }
+  sfxBtn.addEventListener("click", function () {
+    sfxMuted = !sfxMuted;
+    try { localStorage.setItem("sfx-muted", sfxMuted ? "1" : "0"); } catch (e) {}
+    paintSfxBtn();
+  });
+  paintSfxBtn();
   var volSlider = document.getElementById("vol");
 
   function fmt(s) {

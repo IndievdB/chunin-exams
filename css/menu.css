@@ -154,7 +154,10 @@ body.modal .player, body.modal .player.mini { background: none; }
 .controls #play .ic-pause, .playing .controls #play .ic-play { display: none; }
 .playing .controls #play .ic-pause { display: block; }
 .controls #loop[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #3b1a00; }
-.controls #loop svg, .volume #mute svg { width: 24px; height: 24px; display: block; }
+.controls #loop svg, .volume #mute svg, .volume #sfx-mute svg { width: 24px; height: 24px; display: block; }
+.volume #sfx-mute .slash { display: none; }
+.volume #sfx-mute[aria-pressed="true"] .slash { display: block; }
+.volume #sfx-mute[aria-pressed="true"] .burst { opacity: .45; }
 .volume #mute .slash { display: none; }
 .volume #mute[aria-pressed="true"] .slash { display: block; }
 .volume #mute[aria-pressed="true"] .waves { display: none; }
@@ -427,7 +430,7 @@ body.modal .player, body.modal .player.mini { background: none; }
   .controls { gap: 4px; }
   .controls button { width: 32px; height: 32px; }
   .controls #play { width: 36px; height: 36px; }
-  .controls button svg, .controls #loop svg, .volume #mute svg { width: 18px; height: 18px; }
+  .controls button svg, .controls #loop svg, .volume #mute svg, .volume #sfx-mute svg { width: 18px; height: 18px; }
   .volume { gap: 4px; }
   .volume button { width: 32px; height: 32px; }
   .volume input { width: 64px; flex: 0 0 64px; }
